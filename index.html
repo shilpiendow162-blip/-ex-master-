@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whispers in the Dark 🌑</title>
+  <style>
+    :root {
+      --bg-color: #070709;
+      --panel-bg: rgba(18, 18, 24, 0.85);
+      --accent-color: #ff2a5f;
+      --accent-glow: rgba(255, 42, 95, 0.4);
+      --text-color: #e2e8f0;
+      --muted-text: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Georgia', serif; }
+
+    body {
+      background: var(--bg-color);
+      background-image: radial-gradient(circle at 50% 30%, #1a0814 0%, #070709 70%);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .game-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--panel-bg);
+      border: 1px solid rgba(255, 42, 95, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px var(--accent-glow);
+      backdrop-filter: blur(10px);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      color: var(--accent-color);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .story-box {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      min-height: 120px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .dialogue {
+      color: #ffd1dc;
+      font-style: italic;
+      border-left: 3px solid var(--accent-color);
+      padding-left: 12px;
+      margin: 12px 0;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 42, 95, 0.3);
+      color: var(--text-color);
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s ease;
+      font-family: sans-serif;
+    }
+
+    .choice-btn:hover {
+      background: var(--accent-color);
+      color: #fff;
+      box-shadow: 0 0 15px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game-container">
+    <div class="header">
+      <h1>Velvet & Shadows 🌑</h1>
+      <p>A Dark Midnight Encounter</p>
+    </div>
+
+    <div class="story-box" id="storyText">
+      <!-- Story content renders dynamically -->
+    </div>
+
+    <div class="choices" id="choicesBox">
+      <!-- Buttons render dynamically -->
+    </div>
+  </div>
+
+  <script>
+    const storyData = {
+      start: {
+        text: "The room is bathed in thick, scarlet shadow. The scent of rain and heavy dark cologne hangs in the air.<br><br>From the corner couch, a mysterious figure leaning back in silk shifts slightly, eyes gleaming in the dim light.",
+        dialogue: "\"I was wondering when you'd finally show up... or did you just enjoy keeping me waiting?\"",
+        choices: [
+          { text: "💋 \"I like keeping you guessing. It suits you.\"", target: "flirt_bold" },
+          { text: "🍸 \"Maybe I wanted to see if you'd stay.\"", target: "flirt_playful" },
+          { text: "🖤 \"Tell me why you called me here at midnight.\"", target: "serious" }
+        ]
+      },
+
+      flirt_bold: {
+        text: "They chuckle quietly—a sound low and warm that reverberates right through you. They slowly lean forward, resting an arm on their knee, never breaking eye contact.",
+        dialogue: "\"Dangerous game to play with someone who always gets what they want... but I respect the confidence. Come sit closer.\"",
+        choices: [
+          { text: "✨ Walk over slowly and sit right next to them.", target: "sit_close" },
+          { text: "🍷 Lean against the bar and tease them from a distance.", target: "tease_distance" }
+        ]
+      },
+
+      flirt_playful: {
+        text: "A slow, dangerous smile spreads across their lips. They swirl the dark liquor in their crystal glass.",
+        dialogue: "\"I wouldn't dream of leaving. You're far too captivating to ignore... sit down before I lose my patience.\"",
+        choices: [
+          { text: "✨ Walk over slowly and sit right next to them.", target: "sit_close" },
+          { text: "🖤 \"Patience was never your strong suit anyway.\"", target: "tease_distance" }
+        ]
+      },
+
+      serious: {
+        text: "They tilt their head, eyes darkening as they study your expression. The mood shifts from playful to electric.",
+        dialogue: "\"Always straight to business, aren't you? Fine. I called you here because nobody else dares to look at me the way you do.\"",
+        choices: [
+          { text: "💋 Step into their space: \"And how is that?\"", target: "sit_close" },
+          { text: "🍷 \"Maybe I'm just the only one who sees through you.\"", target: "tease_distance" }
+        ]
+      },
+
+      sit_close: {
+        text: "You take a seat beside them. The temperature in the room instantly spikes. You can feel the warmth off their skin and hear their rhythmic breathing.",
+        dialogue: "\"Now that's much better... You play with fire so naturally. Aren't you worried you'll get burned?\"",
+        choices: [
+          { text: "🔥 \"Maybe I like the heat.\"", target: "climax_spicy" },
+          { text: "🌙 \"Show me what you've got.\"", target: "climax_spicy" }
+        ]
+      },
+
+      tease_distance: {
+        text: "You hold your ground. They stand up smoothly, tall and imposing, closing the distance between you until there's barely an inch left.",
+        dialogue: "\"Playing hard to get? You know that only makes this twice as fun for me, right?\"",
+        choices: [
+          { text: "🔥 Whisper back: \"Then make your move.\"", target: "climax_spicy" },
+          { text: "💋 Lean in close without touching.", target: "climax_spicy" }
+        ]
+      },
+
+      climax_spicy: {
+        text: "Their hand gently brushes against your cheek, fingers lingering near your neck. The tension between you two is absolute night-time magic.",
+        dialogue: "\"You really are unforgettable... looks like this night is just getting started.\"",
+        choices: [
+          { text: "🔄 Play Again", target: "start" }
+        ]
+      }
+    };
+
+    function renderScene(key) {
+      const scene = storyData[key];
+      const storyBox = document.getElementById('storyText');
+      const choicesBox = document.getElementById('choicesBox');
+
+      let html = `<p>${scene.text}</p>`;
+      if (scene.dialogue) {
+        html += `<div class="dialogue">${scene.dialogue}</div>`;
+      }
+
+      storyBox.innerHTML = html;
+      choicesBox.innerHTML = '';
+
+      scene.choices.forEach(choice => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.innerHTML = choice.text;
+        btn.onclick = () => renderScene(choice.target);
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    // Start game
+    renderScene('start');
+  </script>
+</body>
+</html>
